@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📚 Library Management</h1>
+        <p>Manage your books and library records</p>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <h2 id="totalBooks">0</h2>
+            <p>Total Books</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="availableBooks">0</h2>
+            <p>Available</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="issuedBooks">0</h2>
+            <p>Issued</p>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2>Add / Update Book</h2>
+
+        <form id="bookForm">
+            <input type="text" id="title" placeholder="Book Title" required>
+            <input type="text" id="author" placeholder="Author Name" required>
+            <input type="text" id="isbn" placeholder="ISBN Number" required>
+            <input type="text" id="category" placeholder="Category" required>
+
+            <button type="submit" id="submitButton">Add Book</button>
+        </form>
+    </section>
+
+    <section class="book-section">
+        <h2>Book Records</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search by title, author or ISBN..."
+        >
+
+        <div class="filters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="available">Available</button>
+            <button class="filter" data-filter="issued">Issued</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookList"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">No books found.</p>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
